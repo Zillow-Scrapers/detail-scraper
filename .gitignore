@@ -1,0 +1,12 @@
+node_modules/
+apify_storage/
+.env
+*.log
+.DS_Store
+*.png
+*.jpg
+*.jpeg
+error-*.png
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log* 

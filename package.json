@@ -1,0 +1,25 @@
+{
+    "name": "zillow-detail-scraper",
+    "version": "1.0.0",
+    "description": "Apify actor for scraping Zillow property details",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js",
+        "test": "node test/test-scraper.js",
+        "lint": "eslint ./src --ext .js",
+        "lint:fix": "eslint ./src --ext .js --fix"
+    },
+    "author": "Your Name",
+    "license": "Apache-2.0",
+    "dependencies": {
+        "apify": "^3.1.0",
+        "puppeteer": "*",
+        "got-scraping": "^3.2.9",
+        "moment": "^2.29.4",
+        "bluebird": "^3.7.2"
+    },
+    "devDependencies": {
+        "@apify/eslint-config": "^0.3.1",
+        "eslint": "^8.50.0"
+    }
+} 

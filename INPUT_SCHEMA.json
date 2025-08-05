@@ -1,0 +1,113 @@
+{
+    "title": "Zillow Detail Scraper Input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "Zillow URLs to scrape",
+            "editor": "stringList",
+            "items": {
+                "type": "string",
+                "pattern": "^https?://.*zillow\\.com.*"
+            }
+        },
+        "addresses": {
+            "title": "Addresses",
+            "type": "array",
+            "description": "Physical addresses to search and scrape",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            }
+        },
+        "searchResultsDatasetId": {
+            "title": "Search Results Dataset ID",
+            "type": "string",
+            "description": "Dataset ID containing search results to process",
+            "editor": "textfield"
+        },
+        "propertyStatus": {
+            "title": "Property Status",
+            "type": "string",
+            "description": "Property status to filter by",
+            "enum": ["FOR_SALE", "RECENTLY_SOLD", "FOR_RENT", "AUTO_DETECT"],
+            "enumTitles": ["For Sale", "Recently Sold", "For Rent", "Auto Detect"],
+            "default": "AUTO_DETECT"
+        },
+        "extractBuildingUnits": {
+            "title": "Extract Building Units",
+            "type": "boolean",
+            "description": "Extract individual units from building listings",
+            "default": false
+        },
+        "proxyConfiguration": {
+            "title": "Proxy Configuration",
+            "type": "object",
+            "description": "Proxy settings for anti-detection",
+            "properties": {
+                "useApifyProxy": {
+                    "title": "Use Apify Proxy",
+                    "type": "boolean",
+                    "description": "Use Apify's residential proxy",
+                    "default": true
+                },
+                "apifyProxyGroups": {
+                    "title": "Proxy Groups",
+                    "type": "array",
+                    "description": "Proxy groups to use",
+                    "items": {
+                        "type": "string"
+                    },
+                    "default": ["RESIDENTIAL"]
+                },
+                "apifyProxyCountry": {
+                    "title": "Proxy Country",
+                    "type": "string",
+                    "description": "Country for proxy servers",
+                    "default": "US"
+                }
+            }
+        },
+        "maxRequestRetries": {
+            "title": "Max Request Retries",
+            "type": "integer",
+            "description": "Maximum number of retries for failed requests",
+            "minimum": 0,
+            "maximum": 10,
+            "default": 3
+        },
+        "debugMode": {
+            "title": "Debug Mode",
+            "type": "boolean",
+            "description": "Enable debug mode with screenshots and detailed logging",
+            "default": false
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrency",
+            "type": "integer",
+            "description": "Maximum number of concurrent requests",
+            "minimum": 1,
+            "maximum": 20,
+            "default": 5
+        },
+        "requestTimeoutSecs": {
+            "title": "Request Timeout (seconds)",
+            "type": "integer",
+            "description": "Timeout for each request in seconds",
+            "minimum": 30,
+            "maximum": 300,
+            "default": 60
+        },
+        "outputFormat": {
+            "title": "Output Format",
+            "type": "string",
+            "description": "Format for output data",
+            "enum": ["JSON", "CSV", "EXCEL", "XML"],
+            "enumTitles": ["JSON", "CSV", "Excel", "XML"],
+            "default": "JSON"
+        }
+    },
+    "required": []
+} 

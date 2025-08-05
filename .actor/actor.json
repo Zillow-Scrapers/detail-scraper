@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "name": "zillow-detail-scraper",
+    "title": "Zillow Detail Scraper",
+    "description": "Extract comprehensive property details from Zillow URLs and addresses",
+    "version": "1.0.0",
+    "storages": {
+        "dataset": {
+            "actorSpecification": 1,
+            "title": "Zillow property details",
+            "views": {
+                "properties": {
+                    "title": "Properties",
+                    "transformation": {
+                        "fields": ["zpid", "address", "price", "propertyType", "bedrooms", "bathrooms", "yearBuilt", "lotSize", "livingArea", "listingAgent", "brokerName"]
+                    },
+                    "display": {
+                        "component": "table"
+                    }
+                }
+            }
+        }
+    },
+    "input": "./INPUT_SCHEMA.json",
+    "dockerfile": "./Dockerfile"
+} 
